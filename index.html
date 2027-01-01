@@ -78,6 +78,16 @@
     .story-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px; }
     .story-copy h2 { color: var(--green-dark); font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.15; margin: 12px 0 18px; }
     .story-copy p { color: #5f6d61; margin-bottom: 24px; max-width: 480px; }
+    .owner { background: #fff; }
+    .owner-grid { display: grid; grid-template-columns: .85fr 1.15fr; align-items: center; gap: 65px; }
+    .owner-image { height: 480px; position: relative; }
+    .owner-image img { width: 100%; height: 100%; object-fit: cover; border-radius: 5px 5px 48% 48%; display: block; }
+    .owner-note { position: absolute; right: -18px; bottom: 26px; background: var(--green); color: #fff; padding: 14px 18px; border-radius: 5px; font-size: .78rem; box-shadow: 0 12px 30px #193a2426; }
+    .owner-note strong { display: block; font-family: "Playfair Display", serif; font-size: 1.1rem; font-weight: 600; }
+    .owner-copy h2 { color: var(--green-dark); font-size: clamp(2.2rem, 4vw, 3.1rem); line-height: 1.15; margin: 12px 0 6px; }
+    .owner-role { color: #71865d; font-weight: 700; font-size: .78rem; text-transform: uppercase; letter-spacing: 1.6px; margin-bottom: 18px; }
+    .owner-copy p { color: #5f6d61; max-width: 500px; margin-bottom: 16px; }
+    .owner-quote { font-family: "Playfair Display", serif; font-style: italic; font-size: 1.25rem; color: var(--green); border-left: 3px solid #9aaf83; padding-left: 16px; margin: 22px 0 26px; max-width: 480px; }
     .newsletter { text-align: center; }
     .newsletter h2 { color: var(--green-dark); font-size: 2.5rem; margin: 8px 0; }
     .newsletter p { color: var(--muted); margin-bottom: 22px; }
@@ -91,8 +101,9 @@
     .toast { position: fixed; bottom: 22px; right: 22px; background: var(--green-dark); color: white; padding: 12px 18px; border-radius: 5px; box-shadow: 0 8px 25px #0002; opacity: 0; transform: translateY(10px); pointer-events: none; transition: .25s; z-index: 10; font-size: .85rem; }
     .toast.show { opacity: 1; transform: translateY(0); }
     @media (max-width: 850px) {
-      .hero-grid, .story-grid { gap: 35px; }
+      .hero-grid, .story-grid, .owner-grid { gap: 35px; }
       .hero-image { height: 440px; }
+      .owner-image { height: 420px; }
       .products { grid-template-columns: repeat(2, 1fr); }
       .product-image { height: 270px; }
       .nav-links { gap: 16px; }
@@ -104,9 +115,11 @@
       .nav-links.open { display: flex; }
       .nav-actions { margin-left: auto; }
       .hero { padding: 42px 0 55px; }
-      .hero-grid, .story-grid { grid-template-columns: 1fr; }
+      .hero-grid, .story-grid, .owner-grid { grid-template-columns: 1fr; }
       .hero-image { height: 390px; margin: 0 12px; }
       .image-note { left: -12px; }
+      .owner-image { height: 340px; }
+      .owner-note { right: -6px; }
       .benefit-row { grid-template-columns: 1fr; gap: 13px; }
       .benefit { justify-content: flex-start; }
       section { padding: 60px 0; }
@@ -131,6 +144,7 @@
         <li><a href="#home">Home</a></li>
         <li><a href="#shop">Shop plants</a></li>
         <li><a href="#story">Our story</a></li>
+        <li><a href="#owner">Owner</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-actions"><a href="#shop">Bag <span class="cart-count" id="cartCount">0</span></a></div>
@@ -225,6 +239,25 @@
           <h2>Good things grow with a little care.</h2>
           <p>We believe plants make a house feel more like home. That's why we're here to help you find greenery that fits your space, your style, and your everyday life.</p>
           <a class="btn btn-primary" href="#shop">Find your plant &nbsp; →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Owner / founder section: replace the name, photo, role and bio below with the real details -->
+    <section class="owner" id="owner">
+      <div class="container owner-grid">
+        <div class="owner-image">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=800&q=85" alt="Portrait of the founder of GreenLeaf" loading="lazy">
+          <div class="owner-note"><strong>10+ years</strong>growing green spaces</div>
+        </div>
+        <div class="owner-copy">
+          <div class="eyebrow">Meet the owner</div>
+          <h2>Hello, I'm [Owner Name].</h2>
+          <div class="owner-role">Founder &amp; Plant Enthusiast</div>
+          <p>What started as a few pots on a balcony grew into GreenLeaf — a small shop built on the belief that anyone can keep a plant alive with the right guidance.</p>
+          <p>Every plant we send out is hand-picked and checked by our team, and I'm always a message away if you need help choosing or caring for yours.</p>
+          <p class="owner-quote">“A single healthy plant can change the mood of an entire room.”</p>
+          <a class="btn btn-primary" href="#contact">Say hello &nbsp; →</a>
         </div>
       </div>
     </section>
